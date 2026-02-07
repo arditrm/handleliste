@@ -1,14 +1,25 @@
-function shoppingItem({name, quantity,bought}) { 
-    return (
-        <li>
-            <label>
-                <input type="checkbox" checked={bought}/>
-                <span>{name}</span>
-            </label>
-            <input type="number" value={quantity} min="1"/>
-        </li>
-    )
-} 
+function ShoppingItem({ id, name, quantity, bought, onToggleBought, onChangeQuantity }) {
+  return (
+    <li>
+      <label>
+        <input
+          type="checkbox"
+          checked={bought}
+          onChange={() => onToggleBought(id)}
+        />
+        <span>{name}</span>
+      </label>
+      <input
+        type="number"
+        value={quantity}
+        min="1"
+        onChange={(e) => {
+          const newValue = Number(e.target.value)
+          if (newValue >= 1) onChangeQuantity(id, newValue)
+        }}
+      />
+    </li>
+  )
+}
 
-
-export default shoppingItem
+export default ShoppingItem
